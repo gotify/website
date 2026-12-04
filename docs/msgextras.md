@@ -8,17 +8,17 @@ Extras are stored in a key-value scheme and are only accepted in `POST /message`
 Keys under `.extras` should be in the following format: `<top-namespace>::[<sub-namespace>::]<action>`.
 Some of the namespaces are used by official clients:
 
-| Namespace                                     | Description                             |
-| --------------------------------------------- | --------------------------------------- |
-| `client::*`                                   | Reserved                                |
-| [`client::display`](#clientdisplay)           | Changes how client displays information |
-| [`client::notification`](#clientnotification) | Customizes the notification             |
-| [`client::action`](#clientaction)             | Adds action buttons to the message      |
-| `android::*`                                  | Reserved                                |
-| [`android::action`](#androidaction)           | React to events                         |
-| `ios::*`                                      | Reserved                                |
-| `server::*`                                   | Reserved                                |
-| All Other                                     | Defined by end-users                    |
+| Namespace                                      | Description                             |
+| ---------------------------------------------- | --------------------------------------- |
+| `client::*`                                    | Reserved                                |
+| [`client::display`](#client-display)           | Changes how client displays information |
+| [`client::notification`](#client-notification) | Customizes the notification             |
+| [`client::action`](#client-action)             | Adds action buttons to the message      |
+| `android::*`                                   | Reserved                                |
+| [`android::action`](#android-action)           | React to events                         |
+| `ios::*`                                       | Reserved                                |
+| `server::*`                                    | Reserved                                |
+| All Other                                      | Defined by end-users                    |
 
 ## `client::display`
 
