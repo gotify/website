@@ -111,28 +111,15 @@ Some of the namespaces are used by official clients:
 
 ### `buttons`
 
-`buttons` (array): Buttons shown with the message. A button sends an HTTP request when it is clicked.
+`buttons` (array): Buttons that send an HTTP request on click.
 
-| Field            | Type   | Description                                                                                      |
-| ---------------- | ------ | ------------------------------------------------------------------------------------------------ |
-| `label`          | string | **Required**; The text of the button.                                                            |
-| `http`           | object | **Required**; The HTTP request sent when the button is clicked.                                  |
-| `http`.`method`  | string | **Required**; The HTTP method, e.g. `GET`, `POST` or `PUT`, case-insensitive.                    |
-| `http`.`url`     | string | **Required**; The URL of the request. Only `http` and `https` URLs are valid.                    |
-| `http`.`headers` | object | Headers of the request, a map of header name to string value.                                    |
-| `http`.`body`    | string | The body of the request. Set a matching `Content-Type` header. Not allowed for `GET` and `HEAD`. |
-
-Clients should not send cookies or other credentials with the request.
-The methods `CONNECT`, `TRACE` and `TRACK` are not supported.
-The web UI doesn't show invalid buttons and shows the parsing error below the message instead.
-
-> **Note**: Anyone who can send messages to an application can make the user's client send requests
-> to any URL by adding buttons. Clients therefore only send the request after the user clicked the button,
-> and should show the target of the request (e.g. as a tooltip).
->
-> The web UI sends the request from the browser, so the target must allow
-> [CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS) requests from the Gotify origin,
-> including the `Access-Control-Allow-Headers` for custom headers.
+| Field            | Type   | Description                                             |
+| ---------------- | ------ | ------------------------------------------------------- |
+| `label`          | string | **Required**; Button text                               |
+| `http`.`method`  | string | **Required**; Uppercase HTTP method, e.g. `POST`, `GET` |
+| `http`.`url`     | string | **Required**; `http` or `https` URL                     |
+| `http`.`headers` | object | Header name to string value                             |
+| `http`.`body`    | string | The body of the request                                 |
 
 #### Example
 
@@ -146,7 +133,7 @@ The web UI doesn't show invalid buttons and shows the parsing error below the me
         {
           "label": "Power off",
           "http": {
-            "method": "post",
+            "method": "POST",
             "url": "https://example.com/power_off?id=5",
             "headers": {"Authorization": "bearer token"}
           }
@@ -154,7 +141,7 @@ The web UI doesn't show invalid buttons and shows the parsing error below the me
         {
           "label": "Dismiss",
           "http": {
-            "method": "post",
+            "method": "POST",
             "url": "https://example.com/dismiss",
             "headers": {"Content-Type": "application/json"},
             "body": "{\"id\": 5}"
@@ -168,9 +155,9 @@ The web UI doesn't show invalid buttons and shows the parsing error below the me
 
 #### Support
 
-| Client           | since | description                                                                                        |
-| ---------------- | ----- | -------------------------------------------------------------------------------------------------- |
-| gotify/server ui | TBD   | Added with [gotify/server#1088](https://github.com/gotify/server/pull/1088). Requests via `fetch`. |
+| Client           | since | description                                                                                                                                                                      |
+| ---------------- | ----- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| gotify/server ui | 3.2.0 | Targets must allow [CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS). Requests are sent without cookies or other credentials. Sending body isn't allowed for `GET`. |
 
 ## `android::action`
 
