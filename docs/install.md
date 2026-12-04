@@ -43,6 +43,12 @@ services:
 
 :::
 
+### Weeny Cloud
+
+[![Deploy on Weeny Cloud](https://weeny.cloud/deploy-on-weeny-cloud.svg)](https://weeny.cloud/deploy/gotify)
+
+The template uses the official Gotify image, keeps SQLite data on disk, and opens a private HTTPS URL for first sign-in.
+
 ## Binary
 
 Latest version:
