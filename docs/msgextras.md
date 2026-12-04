@@ -13,6 +13,7 @@ Some of the namespaces are used by official clients:
 | `client::*`                                   | Reserved                                |
 | [`client::display`](#clientdisplay)           | Changes how client displays information |
 | [`client::notification`](#clientnotification) | Customizes the notification             |
+| [`client::action`](#clientaction)             | Adds action buttons to the message      |
 | `android::*`                                  | Reserved                                |
 | [`android::action`](#androidaction)           | React to events                         |
 | `ios::*`                                      | Reserved                                |
@@ -105,6 +106,58 @@ Some of the namespaces are used by official clients:
 | Client         | since  | description                                                                                                           |
 | -------------- | ------ | --------------------------------------------------------------------------------------------------------------------- |
 | gotify/android | v2.3.0 | You may have to expand the notification. Added with [gotify/android#200](https://github.com/gotify/android/pull/200). |
+
+## `client::action`
+
+### `buttons`
+
+`buttons` (array): Buttons that send an HTTP request on click.
+
+| Field            | Type   | Description                                             |
+| ---------------- | ------ | ------------------------------------------------------- |
+| `label`          | string | **Required**; Button text                               |
+| `http`.`method`  | string | **Required**; Uppercase HTTP method, e.g. `POST`, `GET` |
+| `http`.`url`     | string | **Required**; `http` or `https` URL                     |
+| `http`.`headers` | object | Header name to string value                             |
+| `http`.`body`    | string | The body of the request                                 |
+
+#### Example
+
+```json
+{
+  "title": "home assistant",
+  "message": "You've left the house but the heater is still powered on.",
+  "extras": {
+    "client::action": {
+      "buttons": [
+        {
+          "label": "Power off",
+          "http": {
+            "method": "POST",
+            "url": "https://example.com/power_off?id=5",
+            "headers": {"Authorization": "bearer token"}
+          }
+        },
+        {
+          "label": "Dismiss",
+          "http": {
+            "method": "POST",
+            "url": "https://example.com/dismiss",
+            "headers": {"Content-Type": "application/json"},
+            "body": "{\"id\": 5}"
+          }
+        }
+      ]
+    }
+  }
+}
+```
+
+#### Support
+
+| Client           | since | description                                                                                                                                                                      |
+| ---------------- | ----- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| gotify/server ui | 3.2.0 | Targets must allow [CORS](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS). Requests are sent without cookies or other credentials. Sending body isn't allowed for `GET`. |
 
 ## `android::action`
 
