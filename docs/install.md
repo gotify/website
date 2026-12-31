@@ -15,7 +15,7 @@ $ docker run -p 80:80 -v /var/gotify/data:/app/data ghcr.io/gotify/server
 are multi-arch Docker images supporting amd64, i386, arm64, armv7, and riscv64.
 
 `/app/data` contains the database file (if SQLite is used), application images and certificates (if Let's Encrypt is enabled).
-In this example the directory is mounted to `/var/gotify/data`, include this directory in your backups.
+In this example the directory is mounted to `/var/gotify/data`, include this directory in your [backups](#backup).
 
 The time zone inside the container is configurable via the `TZ` environment variable:
 
@@ -87,6 +87,47 @@ Before starting, read the [Configuration](config.md) page if you, for example, w
 
 ```bash
 $ sudo ./gotify-{PLATFORM}
+```
+
+## Backup
+
+Back up the data directory (`/app/data` in Docker, `data/` in the working directory unless you changed the paths).
+It holds the application images, plugins, certificates and, with SQLite, the database.
+Also keep a copy of your env file (`gotify-server.env` or `/etc/gotify/server.env`)
+or the environment variables you pass to the container.
+
+With SQLite, stop gotify before copying the directory, so you don't copy the database mid-write.
+To back up the database while gotify is running, use the `sqlite3` CLI on the host instead:
+
+```bash
+$ sudo sqlite3 /var/gotify/data/gotify.db ".backup '/path/to/backup/gotify.db'"
+```
+
+With MySQL or PostgreSQL, messages, applications, clients and users live in the
+database server, so dump the database as well:
+
+```bash
+# PostgreSQL
+$ pg_dump -Fc -U gotify gotifydb > gotify.dump
+# MySQL / MariaDB
+$ mysqldump --single-transaction -u gotify -p gotifydb > gotify.sql
+```
+
+To restore, stop gotify, copy the data directory back, then restore the database if you use
+MySQL or PostgreSQL:
+
+```bash
+# PostgreSQL
+$ pg_restore --clean --if-exists -U gotify -d gotifydb gotify.dump
+# MySQL / MariaDB
+$ mysql -u gotify -p gotifydb < gotify.sql
+```
+
+If gotify runs as a dedicated user, like `1234:1234` in the docker-compose
+example above, give the restored directory back to that user before starting it:
+
+```bash
+$ sudo chown -R 1234:1234 /var/gotify/data
 ```
 
 ## Source

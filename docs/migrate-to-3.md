@@ -1,5 +1,6 @@
 # Migrate to 3.x
 
+- Take a backup before upgrading, see [Back up first](#back-up-first).
 - The `config.yml` file is no longer supported, convert it to the new env format
   with [`migrate-config`](#migrating-your-config).
 - If you set list or map environment variables, their syntax changed, see
@@ -10,6 +11,13 @@
   [elevation](#step-up-authentication).
 - The `paging.next` URL in message list responses is now a relative path.
   See [Paging next URL is relative](#paging-next-url-is-relative).
+
+## Back up first
+
+Gotify updates the database schema on startup, so back up before the first start
+of 3.x: the data directory, the MySQL or PostgreSQL database if you use one, and
+your `config.yml`. To roll back, restore the backup and start your previous 2.x
+version. See [Backup](/docs/install#backup).
 
 ## Config Changes
 
